@@ -1,0 +1,10 @@
+{
+  "banknote-dataset": "Denish Azamuke, Calvin Bamwesigye Kiiza, Marriette Katarahweire, and Engineer Bainomugisha (2026). A labelled image dataset of genuine and counterfeit Ugandan banknotes. Data in Brief \u00b7 Volume 69, article 113293. https://doi.org/10.1016/j.dib.2026.113293",
+  "momtsimdp": "Denish Azamuke, M. Katarahweire, and E. Bainomugisha (2025). MoMTSimDP: A Differentially Private Simulator for Mobile Money Transactions. IEEE/ACM SEiGS. https://doi.org/10.1109/SEiGS66664.2025.00018",
+  "dataset": "Denish Azamuke, M. Katarahweire, and E. Bainomugisha (2025). A labeled synthetic mobile money transaction dataset. Data in Brief \u00b7 Elsevier. https://doi.org/10.1016/j.dib.2025.111534",
+  "deepfakesug": "Denish Azamuke et al. (2025). DeepFakesUG: Detecting Counterfeit Ugandan Banknotes Using Deep Learning. PanAfriCon AI 2024 \u00b7 Springer. https://link.springer.com/chapter/10.1007/978-3-032-05063-2_7",
+  "rich-data": "Denish Azamuke, M. Katarahweire, and E. Bainomugisha (2025). Financial fraud detection using rich mobile money transaction datasets. AFRICOMM 2023 \u00b7 Springer. https://link.springer.com/chapter/10.1007/978-3-031-81573-7_16",
+  "momtsim": "Denish Azamuke, M. Katarahweire, and E. Bainomugisha (2024). MoMTSim: A multi-agent-based simulation platform calibrated for mobile money transactions. IEEE Access. https://ieeexplore.ieee.org/document/10623453",
+  "refining": "Denish Azamuke, M. Katarahweire, J. Muleesi Businge, S. Kizza, C. Opio, and E. Bainomugisha (2024). Refining detection mechanism of mobile money fraud using MoMTSim platform. Pan African Conference on Artificial Intelligence \u00b7 Springer. https://link.springer.com/chapter/10.1007/978-3-031-57639-3_3",
+  "scenario": "Denish Azamuke, M. Katarahweire, and E. Bainomugisha (2022). Scenario-based synthetic dataset generation for mobile money transactions. FAMECSE \u00b7 ACM. https://dl.acm.org/doi/10.1145/3531056.3542774"
+}
