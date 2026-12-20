@@ -60,8 +60,26 @@ Information from [Makerere Safe Intelligence Lab](https://maksil.net/) was integ
 
 The lab’s content is incorporated into the local site at build time. There is no automatic synchronization or change to the lab website.
 
-## Deployment
+## GitHub Pages deployment
 
-The complete static website is in `dist/`. It can be hosted at the root of a domain on a standard static host. Preserve directory URLs and configure the supplied `404.html` as the error page where supported. If hosting below a subpath, update root-relative links and asset URLs first. Canonical URLs, structured data, and sitemap entries currently target `https://www.azamuke.com`.
+The workflow in `.github/workflows/main.yml` builds and publishes this website when changes are pushed to `main`. It uses Python 3.13 and GitHub's official Pages actions. Only the generated `dist/` directory is uploaded; `dist/` stays ignored in Git.
 
-This draft does not change the existing live website or its domain settings.
+1. Commit and push the website changes, including `.github/workflows/main.yml`, `scripts/build.py`, `scripts/check_site.py`, and `assets/site.js`.
+2. In the GitHub repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Open **Actions → Deploy academic website to GitHub Pages**. A push to `main` starts deployment; **Run workflow** can also start it manually.
+4. When the deployment succeeds, open the URL shown in the deployment summary. For this repository, the default URL is `https://azamukedenish.github.io/azamuke/`.
+
+The workflow obtains `SITE_URL` from `actions/configure-pages`. The builder derives the site path from that URL and updates navigation, assets, CSS font URLs, citation downloads, canonical metadata, and the sitemap. It supports both `/azamuke/` and a custom domain at `/`.
+
+To build for another host or path locally:
+
+```sh
+SITE_URL=https://azamukedenish.github.io/azamuke python3 scripts/build.py --no-root
+python3 scripts/check_site.py dist
+```
+
+`--no-root` writes deployment files without changing the generated HTML in the repository root. `--output /absolute/directory` selects a different output directory. The normal `python3 scripts/build.py` and local preview still use root paths and `https://www.azamuke.com` as the canonical URL.
+
+To use `www.azamuke.com` later, configure that custom domain in **Settings → Pages**, update the domain's DNS for GitHub Pages, and run the workflow again. The next build will use the custom domain reported by GitHub. A custom Actions workflow does not require a `CNAME` file.
+
+The GitHub Pages workflow does not update domain DNS settings.

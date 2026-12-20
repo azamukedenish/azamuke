@@ -1,4 +1,6 @@
 (() => {
+  const basePath = document.documentElement.dataset.basePath || '';
+  const assetUrl = (name) => `${basePath}/assets/${name}`;
   const themeButton = document.querySelector('.theme-toggle');
   const updateThemeLabel = () => {
     const dark = document.documentElement.dataset.theme === 'dark';
@@ -132,7 +134,7 @@
     button.addEventListener('click', async () => {
       try {
         if (!citations) {
-          const response = await fetch('/assets/citations.json');
+          const response = await fetch(assetUrl('citations.json'));
           if (!response.ok) throw new Error('Citation unavailable');
           citations = await response.json();
         }
@@ -145,7 +147,7 @@
         const list = button.closest('.publication-links');
         if (!list.querySelector('[download]')) {
           const download = document.createElement('a');
-          download.href = '/assets/publications.bib';
+          download.href = assetUrl('publications.bib');
           download.download = 'denish-azamuke-publications.bib';
           download.className = 'text-link';
           download.textContent = 'Download BibTeX';

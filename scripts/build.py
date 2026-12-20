@@ -2,9 +2,13 @@
 """Render the academic website using only the Python standard library."""
 
 from html import escape
+import argparse
 import json
+import os
 from pathlib import Path
+import re
 import shutil
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = json.loads((ROOT / "data/site.json").read_text())
@@ -12,11 +16,19 @@ LAB = SITE["lab"]
 PUBLICATIONS = sorted(SITE["publications"], key=lambda publication: publication["year"], reverse=True)
 SCHOLAR = SITE["scholar"]
 EMAIL = SITE["email"]
-BASE = "https://www.azamuke.com"
+BASE = os.environ.get("SITE_URL", "https://www.azamuke.com").rstrip("/")
+BASE_PARTS = urlsplit(BASE)
+if BASE_PARTS.scheme not in {"http", "https"} or not BASE_PARTS.netloc or BASE_PARTS.query or BASE_PARTS.fragment:
+    raise ValueError("SITE_URL must be an absolute HTTP(S) website URL without a query or fragment")
+BASE_PATH = BASE_PARTS.path.rstrip("/")
 
 
 def e(value):
     return escape(str(value), quote=True)
+
+
+def local_url(path):
+    return BASE_PATH + path if path.startswith("/") and not path.startswith("//") else path
 
 
 def icon(name, size=20):
@@ -95,8 +107,8 @@ def page(title, description, body, active="", path="/"):
               "affiliation": [{"@type": "Organization", "name": SITE["institution"]},
                               {"@type": "Organization", "name": LAB["name"], "alternateName": LAB["short_name"], "url": LAB["url"]}],
               "sameAs": [SCHOLAR, SITE["linkedin"], SITE["x"]]}
-    return f'''<!doctype html>
-<html lang="en" id="top">
+    html = f'''<!doctype html>
+<html lang="en" id="top" data-base-path="{e(BASE_PATH)}">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(title)}</title><meta name="description" content="{e(description)}">
@@ -112,6 +124,9 @@ def page(title, description, body, active="", path="/"):
 <body>{header(active)}<main id="main">{body}</main>{footer()}{video_dialog()}
 <div class="toast" role="status" aria-live="polite"></div>
 </body></html>'''
+    # Rewrite only local URL attributes, leaving external links and fragments intact.
+    return re.sub(r'''\b(href|src|poster)=(['"])(/[^'"]*)\2''',
+                  lambda match: f'{match[1]}={match[2]}{local_url(match[3])}{match[2]}', html)
 
 
 def section_heading(kicker, title, link="", label=""):
@@ -272,7 +287,10 @@ def bibtex(pub):
     return '\n'.join(lines) + '\n}\n'
 
 
-def build():
+def build(output_dir=None, write_root=True):
+    output = Path(output_dir) if output_dir is not None else ROOT / 'dist'
+    output.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(ROOT / 'assets', output / 'assets', dirs_exist_ok=True)
     pages = {
         "": ("Denish Azamuke · Computer Scientist & Researcher", "Researcher at Makerere University and Principal Investigator of MakSIL, working on synthetic data, privacy, and AI for societal benefit.", homepage()),
         "bio": ("About · Denish Azamuke", "About Denish Azamuke, Researcher at Makerere University and Principal Investigator of Makerere Safe Intelligence Lab (MakSIL).", bio_page()),
@@ -283,28 +301,35 @@ def build():
         "media": ("Talks & Media · Denish Azamuke", "Talks, discussions, and research demonstrations by Denish Azamuke.", media_page()),
     }
     for route, (title, description, content) in pages.items():
-        directory = ROOT / route
+        directory = output / route
         directory.mkdir(exist_ok=True)
         (directory / "index.html").write_text(page(title, description, content, route, f'/{route}/' if route else '/'))
     citations = {p['id']: f'{p["authors"]} ({p["year"]}). {p["title"]}. {p["venue"]}. {p["url"]}' for p in PUBLICATIONS}
-    (ROOT / 'assets/citations.json').write_text(json.dumps(citations, indent=2))
-    (ROOT / 'assets/publications.bib').write_text('\n'.join(bibtex(p) for p in PUBLICATIONS))
+    (output / 'assets/citations.json').write_text(json.dumps(citations, indent=2))
+    (output / 'assets/publications.bib').write_text('\n'.join(bibtex(p) for p in PUBLICATIONS))
     not_found = intro('PAGE NOT FOUND', 'A small <em>detour.</em>', 'The page you’re looking for isn’t here. Explore my research or return to the homepage.') + '<div class="container not-found"><a class="button" href="/">Return home</a></div>'
-    (ROOT / '404.html').write_text(page('Page not found · Denish Azamuke', 'Return to Denish Azamuke’s academic website.', not_found))
-    (ROOT / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: ' + BASE + '/sitemap.xml\n')
-    (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join('<url><loc>' + BASE + ('/' + route + '/' if route else '/') + '</loc></url>' for route in pages) + '</urlset>\n')
-    output = ROOT / 'dist'
-    output.mkdir(exist_ok=True)
-    shutil.copytree(ROOT / 'assets', output / 'assets', dirs_exist_ok=True)
-    for route in pages:
-        if route:
-            shutil.copytree(ROOT / route, output / route, dirs_exist_ok=True)
-        else:
-            shutil.copy2(ROOT / 'index.html', output / 'index.html')
-    for name in ['404.html', 'robots.txt', 'sitemap.xml']:
-        shutil.copy2(ROOT / name, output / name)
-    print(f'Built {len(pages)} pages and 404.html in {ROOT} and {output}')
+    (output / '404.html').write_text(page('Page not found · Denish Azamuke', 'Return to Denish Azamuke’s academic website.', not_found))
+    (output / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: ' + BASE + '/sitemap.xml\n')
+    (output / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join('<url><loc>' + BASE + ('/' + route + '/' if route else '/') + '</loc></url>' for route in pages) + '</urlset>\n')
+    (output / '.nojekyll').touch()
+    stylesheet = output / 'assets/style.css'
+    stylesheet.write_text(re.sub(r'''url\((['"])(/[^'"]*)\1\)''',
+                                lambda match: f'url({match[1]}{local_url(match[2])}{match[1]})', stylesheet.read_text()))
+    if write_root:
+        for route in pages:
+            directory = ROOT / route
+            directory.mkdir(exist_ok=True)
+            shutil.copy2(output / route / 'index.html', directory / 'index.html')
+        for name in ['404.html', 'robots.txt', 'sitemap.xml']:
+            shutil.copy2(output / name, ROOT / name)
+        for name in ['citations.json', 'publications.bib']:
+            shutil.copy2(output / 'assets' / name, ROOT / 'assets' / name)
+    print(f'Built {len(pages)} pages and 404.html in {output} (site URL: {BASE})')
 
 
 if __name__ == '__main__':
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, help='Deployment output directory (default: dist)')
+    parser.add_argument('--no-root', action='store_true', help='Write only deployment output, leaving the root HTML untouched')
+    args = parser.parse_args()
+    build(args.output, write_root=not args.no_root)
