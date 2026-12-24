@@ -139,7 +139,7 @@ def page(title, description, body, active="", path="/", extra_dialogs=""):
   <meta name="theme-color" content="#f8fafc"><meta property="og:type" content="website">
   <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}">
   <meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}/assets/images/portrait-source.jpg">
-  <link rel="canonical" href="{BASE}{path}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="{BASE}{path}"><link rel="icon" href="/assets/favicon.png" type="image/png" sizes="128x128"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="/assets/fonts/instrument-serif-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="/assets/fonts/dm-sans-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/assets/style.css"><script src="/assets/theme.js"></script>
