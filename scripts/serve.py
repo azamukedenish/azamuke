@@ -27,13 +27,17 @@ class SiteHandler(SimpleHTTPRequestHandler):
             super().send_error(code, message, explain)
 
 
+class PreviewServer(ThreadingHTTPServer):
+    request_queue_size = 64
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=4173)
     args = parser.parse_args()
     build()
     directory = Path(__file__).resolve().parents[1] / 'dist'
-    server = ThreadingHTTPServer(('127.0.0.1', args.port), partial(SiteHandler, directory=str(directory)))
+    server = PreviewServer(('127.0.0.1', args.port), partial(SiteHandler, directory=str(directory)))
     print(f'Preview: http://127.0.0.1:{args.port}/', flush=True)
     print('Press Ctrl+C to stop. After editing content, run python3 scripts/build.py and reload.', flush=True)
     try:

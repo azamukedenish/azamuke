@@ -1,1 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="380" viewBox="0 0 260 190"><defs><pattern id="cells" x="43" y="38" width="29" height="19" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="3.3" fill="#bc8f79" opacity=".6"/><path d="M0 17h26" stroke="#d8bca9" stroke-width=".5"/></pattern></defs><rect width="260" height="190" fill="#f1e8de"/><rect x="30" y="24" width="200" height="141" rx="4" fill="#fffaf3" stroke="#d8bca9"/><path d="M30 49h200" stroke="#d8bca9"/><g fill="#a54e35"><rect x="46" y="35" width="39" height="3" rx="1.5"/><rect x="104" y="35" width="24" height="3" rx="1.5"/><rect x="161" y="35" width="39" height="3" rx="1.5"/></g><rect x="43" y="55" width="174" height="101" fill="url(#cells)"/><rect x="42" y="95" width="175" height="17" rx="2" fill="#a54e35" opacity=".15"/><g fill="#547466"><circle cx="196" cy="65" r="3.3"/><circle cx="167" cy="84" r="3.3"/><circle cx="138" cy="122" r="3.3"/><circle cx="80" cy="141" r="3.3"/></g><circle cx="219" cy="148" r="23" fill="#172f40"/><path d="m209 148 7 7 13-15" stroke="#f8f7f2" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="380" viewBox="0 0 260 190">
+  <defs>
+    <radialGradient id="g-data" cx="35%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#f7efe5"/>
+      <stop offset="100%" stop-color="#eadcce"/>
+    </radialGradient>
+    <pattern id="cells" x="43" y="38" width="29" height="19" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="3.1" fill="#bc8f79" opacity=".55"/>
+      <path d="M0 17h26" stroke="#d9c0ae" stroke-width=".55"/>
+    </pattern>
+  </defs>
+  <rect width="260" height="190" fill="url(#g-data)"/>
+  <rect x="30" y="23" width="200" height="142" rx="6" fill="#fffdf8" stroke="#d5baa7" stroke-width="1"/>
+  <path d="M30 49h200" stroke="#e2ccb9"/>
+  <g fill="#a64b30">
+    <rect x="46" y="34" width="42" height="3.5" rx="1.75"/>
+    <rect x="104" y="34" width="26" height="3.5" rx="1.75" opacity=".7"/>
+    <rect x="158" y="34" width="42" height="3.5" rx="1.75" opacity=".7"/>
+  </g>
+  <rect x="43" y="55" width="174" height="100" fill="url(#cells)"/>
+  <rect x="42" y="95" width="175" height="17" rx="3" fill="#a64b30" opacity=".14"/>
+  <g fill="#4a6b5c">
+    <circle cx="196" cy="65" r="3.5"/>
+    <circle cx="167" cy="84" r="3.5"/>
+    <circle cx="138" cy="122" r="3.5"/>
+    <circle cx="80" cy="141" r="3.5"/>
+  </g>
+  <circle cx="216" cy="146" r="24" fill="#132939"/>
+  <circle cx="216" cy="146" r="19" fill="none" stroke="#f7f5ee" stroke-width=".6" opacity=".25"/>
+  <path d="m206 146 7 7 13-15" stroke="#f7f5ee" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
