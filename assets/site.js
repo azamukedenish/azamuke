@@ -11,7 +11,7 @@
       themeButton.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
       themeButton.title = `Switch to ${dark ? 'light' : 'dark'} theme`;
     }
-    if (themeMeta) themeMeta.setAttribute('content', dark ? '#101c23' : '#f7f5ee');
+    if (themeMeta) themeMeta.setAttribute('content', dark ? '#0b1120' : '#f8fafc');
   };
   syncThemeUI();
   themeButton?.addEventListener('click', () => {

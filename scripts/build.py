@@ -136,7 +136,7 @@ def page(title, description, body, active="", path="/", extra_dialogs=""):
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(title)}</title><meta name="description" content="{e(description)}">
-  <meta name="theme-color" content="#f7f5ee"><meta property="og:type" content="website">
+  <meta name="theme-color" content="#f8fafc"><meta property="og:type" content="website">
   <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}">
   <meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}/assets/images/portrait-source.jpg">
   <link rel="canonical" href="{BASE}{path}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -231,7 +231,7 @@ def homepage():
       <div class="hero-copy"><p class="eyebrow">RESEARCHER · MAKERERE UNIVERSITY</p>
         <h1>Denish<br> <em>Azamuke.</em></h1>
         <p class="hero-statement">Building useful AI.<br>Protecting the people behind the data.</p>
-        <p class="hero-description">I’m a computer scientist working at the intersection of synthetic data, privacy, and machine learning—with a focus on AI for societal benefit.</p>
+        <p class="hero-description">My research spans AI safety, privacy, synthetic data, and multi-agent systems, with a focus on building reliable AI that benefits society.</p>
         <p class="hero-lab"><span class="hero-lab-dot" aria-hidden="true"></span>{e(LAB['role'])} at {external(LAB['url'], 'MakSIL', 'text-link action-link', show_arrow=True)}</p>
         <div class="hero-actions"><a class="button" href="#research"><span>Explore my research</span>{icon("arrow-right", 16, "action-arrow")}</a>{external(SCHOLAR, "Google Scholar", "button button-quiet", show_arrow=True)}</div>
       </div>
@@ -378,7 +378,7 @@ def build(output_dir=None, write_root=True):
     output.mkdir(parents=True, exist_ok=True)
     shutil.copytree(ROOT / 'assets', output / 'assets', dirs_exist_ok=True)
     pages = {
-        "": ("Denish Azamuke · Computer Scientist & Researcher", "Researcher at Makerere University and Principal Investigator of MakSIL, working on synthetic data, privacy, and AI for societal benefit.", homepage(), ""),
+        "": ("Denish Azamuke · Computer Scientist & Researcher", "Researcher at Makerere University and Principal Investigator of MakSIL, researching AI safety, privacy, synthetic data, and multi-agent systems.", homepage(), ""),
         "bio": ("About · Denish Azamuke", "About Denish Azamuke, Researcher at Makerere University and Principal Investigator of Makerere Safe Intelligence Lab (MakSIL).", bio_page(), ""),
         "publications": ("Publications · Denish Azamuke", "Peer-reviewed publications on synthetic data, differential privacy, and financial fraud detection.", publications_page(), ""),
         "teaching": ("Teaching · Denish Azamuke", "Graduate and undergraduate computer science courses at Makerere University.", teaching_page(), ""),

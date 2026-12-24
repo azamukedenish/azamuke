@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="380" viewBox="0 0 260 190">
   <defs>
     <radialGradient id="g-priv" cx="55%" cy="46%" r="65%">
-      <stop offset="0%" stop-color="#f2f7f8"/>
-      <stop offset="100%" stop-color="#e0eaec"/>
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e5eefb"/>
     </radialGradient>
   </defs>
   <rect width="260" height="190" fill="url(#g-priv)"/>
-  <g stroke="#b4c8ce" stroke-width=".55" opacity=".6">
+  <g stroke="#cbd5e1" stroke-width=".55" opacity=".7">
     <path d="M0 38h260M0 76h260M0 114h260M0 152h260M32 0v190M74 0v190M116 0v190M158 0v190M200 0v190M242 0v190"/>
   </g>
-  <path d="M-8 142C40 142 36 50 82 50s42 90 86 90 42-68 100-68v118H-8Z" fill="#7c9ea8" opacity=".1"/>
+  <path d="M-8 142C40 142 36 50 82 50s42 90 86 90 42-68 100-68v118H-8Z" fill="#3b82f6" opacity=".09"/>
   <g fill="none" stroke-linecap="round">
-    <path d="M-8 142C40 142 36 50 82 50s42 90 86 90 42-68 100-68" stroke="#6f94a0" stroke-width="1.8"/>
-    <path d="M-8 152C38 152 46 78 88 78s44 66 88 66 38-52 92-52" stroke="#9ab5bc" stroke-width="1.5"/>
-    <path d="M-8 156C36 156 52 104 94 104s46 44 88 44 36-34 86-34" stroke="#c88668" stroke-width="1.7"/>
+    <path d="M-8 142C40 142 36 50 82 50s42 90 86 90 42-68 100-68" stroke="#1d4ed8" stroke-width="1.8" opacity=".82"/>
+    <path d="M-8 152C38 152 46 78 88 78s44 66 88 66 38-52 92-52" stroke="#64748b" stroke-width="1.5" opacity=".65"/>
+    <path d="M-8 156C36 156 52 104 94 104s46 44 88 44 36-34 86-34" stroke="#0f766e" stroke-width="1.7" opacity=".8"/>
   </g>
-  <circle cx="140" cy="93" r="46" fill="#132939"/>
-  <circle cx="140" cy="93" r="39" fill="none" stroke="#f7f5ee" stroke-width=".6" stroke-dasharray="2 4" opacity=".32"/>
-  <rect x="122" y="88" width="36" height="28" rx="5" fill="none" stroke="#f7f5ee" stroke-width="1.9"/>
-  <path d="M130 88V75a10 10 0 0 1 20 0v13" fill="none" stroke="#f7f5ee" stroke-width="1.9" stroke-linecap="round"/>
-  <circle cx="140" cy="100" r="2.6" fill="#eb9d7c"/>
-  <path d="M140 102.5v5.5" stroke="#eb9d7c" stroke-width="1.9" stroke-linecap="round"/>
-  <circle cx="218" cy="38" r="4.5" fill="#a64b30"/>
-  <circle cx="218" cy="38" r="9.5" fill="none" stroke="#a64b30" stroke-width=".8" opacity=".45"/>
+  <circle cx="140" cy="93" r="46" fill="#0f172a"/>
+  <circle cx="140" cy="93" r="39" fill="none" stroke="#93c5fd" stroke-width=".7" stroke-dasharray="2 4" opacity=".45"/>
+  <rect x="122" y="88" width="36" height="28" rx="5" fill="none" stroke="#f8fafc" stroke-width="1.9"/>
+  <path d="M130 88V75a10 10 0 0 1 20 0v13" fill="none" stroke="#f8fafc" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="140" cy="100" r="2.6" fill="#60a5fa"/>
+  <path d="M140 102.5v5.5" stroke="#60a5fa" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="218" cy="38" r="4.5" fill="#1d4ed8"/>
+  <circle cx="218" cy="38" r="9.5" fill="none" stroke="#1d4ed8" stroke-width=".85" opacity=".45"/>
 </svg>

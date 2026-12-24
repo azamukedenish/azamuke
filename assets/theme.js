@@ -1,7 +1,7 @@
 (() => {
   const applyMeta = (theme) => {
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#101c23' : '#f7f5ee');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1120' : '#f8fafc');
   };
   try {
     const stored = localStorage.getItem('azamuke-theme');
